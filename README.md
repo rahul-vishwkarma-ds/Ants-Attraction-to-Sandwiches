@@ -105,10 +105,10 @@ Rahul Ramesh Vishwkarma
 
 # Summary
 
-Conducted ANOVA and hypothesis testing on 48 sandwich samples to study how bread type, topping, and butter influence ant attraction.
+- Conducted ANOVA and hypothesis testing on 48 sandwich samples to study how bread type, topping, and butter influence ant attraction.
 
-Found no significant difference across bread types (p = 0.982), but strong effects of toppings (p = 7.35e-05) and butter (p = 0.015).
+- Found no significant difference across bread types (p = 0.982), but strong effects of toppings (p = 7.35e-05) and butter (p = 0.015).
 
-Pairwise tests showed sandwiches with ham pickles attracted nearly 15 more ants than those with peanut butter, and 60% more than yeast spread.
+- Pairwise tests showed sandwiches with ham pickles attracted nearly 15 more ants than those with peanut butter, and 60% more than yeast spread.
 
-Identified that the presence of butter increased ant attraction by an average of 10 ants compared to sandwiches without butter.
+- Identified that the presence of butter increased ant attraction by an average of 10 ants compared to sandwiches without butter.
