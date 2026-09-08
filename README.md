@@ -1,114 +1,79 @@
-Ants on the Picnic Blanket: An Analysis of Sandwich Preferences 🐜
+# Ants Attraction to Sandwiches: Comparison of K distributions
 
-This project investigates what attracts ants to sandwiches during a picnic. Using the SandwichAnts2 dataset, 
-we analyze how different bread types, toppings, and the presence of butter affect the number of ants drawn to a sandwich. 
-The goal is to provide data-driven advice for picnickers who want to avoid unwanted six-legged guests.
+**Project 2: Ants on the picnic blanket**
 
-📖 About the Project
+This repository contains an inferential statistical analysis project completed as part of the **Case Studies I** course at **TU Dortmund, Department of Statistics**. The study investigates whether certain sandwich configurations attract ants more than others.
 
-Ever had a picnic ruined by an army of ants? This study explores the culinary preferences of these tiny invaders to help you prepare an ant-proof lunch.
+## 📌 Project Overview
 
-The analysis addresses three main questions:
+A student (Dominic Kelly) placed 24 different sandwiches near an ant hill, waited a certain period, and then counted the number of ants attracted to each sandwich. This experiment was repeated twice, resulting in 48 total observations.
 
-Bread Type – Does the type of bread (multigrain, rye, white, wholemeal) influence ant attraction?
+The goal of the analysis is to determine if the types of bread, toppings, or the presence of butter significantly impact the number of ants attracted, and to account for the **Multiple Testing Problem** during pairwise comparisons.
 
-Toppings – Do different toppings (ham & pickles, peanut butter, yeast spread) affect ant attraction?
+## 📊 Dataset & Variables
 
-Butter – Does adding butter make a sandwich more appealing to ants?
+The dataset (`Sandwich.sav`) contains 48 observations across four variables: - `Ameisen` / `Ants`: Number of ants attracted (Discrete) - `Brot` / `Bread`: Type of bread (wholegrain, multigrain, rye, white bread) - `Belag` / `Topping`: Type of topping (ham pickles, peanut butter, yeast spread) - `Butter`: Presence of butter (with / without)
 
-Statistical methods such as ANOVA and t-tests are used to determine which sandwich components significantly influence ant attraction.
+## 🎯 Key Research Questions
 
-🗂 Dataset
+1.  **One-way ANOVA:** Does the average number of ants attracted differ significantly depending on the type of bread, the topping, or the presence of butter?
+2.  **Pairwise Comparisons (t-tests):** If differences exist, between which specific groups do they occur?
+3.  **Multiple Testing Problem:** How does conducting multiple pairwise comparisons inflate the Type I error rate (FWER), and how can the Bonferroni correction method be used to adjust the p-values?
 
-The analysis is based on the SandwichAnts2 dataset from the Lock5Data R package.
+## 📂 Repository Structure
 
-Origin: Collected by Dominic Kelly through an experiment.
+This project follows a standard R Data Science project structure:
 
-Observations: 48
+``` text
+.
+├── .git/
+├── .gitignore
+├── Ants-Attraction-to-Sandwiches.Rproj   # RStudio Project File
+├── README.md                             # Project documentation
+├── analysis/
+│   └── Project_2_Rahul.Rmd               # RMarkdown analysis script
+├── data/
+│   └── raw/
+│       └── Sandwich.sav                  # SPSS dataset
+├── R/                                    # (Empty) reserved for R scripts/functions
+├── references/                           # Bibliography files
+│   └── references.bib
+└── reports/                              # Generated reports, instructions, and exports
+    ├── Report_Project_2_Comparison_of_K_distributions_corrected.pdf
+    ├── project_2_eng.pdf
+    ├── Project_2_Report_Comparison_of_K_distributions_corrected.zip
+    └── figures/                          # Box plots, QQ plots, and other exported images
+```
 
-Variables:
+## 🛠️ Technologies & Libraries Used
 
-Bread: Categorical, 4 levels: 'multigrain', 'rye', 'white', 'wholemeal'
+- **Language:** R (version 4.2.3 or higher recommended)
+- **Environment:** RStudio
+- **Key Packages:**
+  - `haven` (For reading `.sav` SPSS files)
+  - `dplyr` (Data manipulation)
+  - `ggplot2` (Data visualization, QQ plots)
+  - `stats` / `rstatix` (ANOVA, Pairwise t-tests, Bonferroni adjustment)
 
-Topping: Categorical, 3 levels: 'ham pickles', 'peanut butter', 'yeast spread'
+## 🚀 How to Run the Analysis
 
-Butter: Categorical, 'with' or 'without'
+1.  Clone the repository to your local machine.
 
-Ants: Numeric count of ants attracted
+2.  Open `Ants-Attraction-to-Sandwiches.Rproj` in RStudio to set the project root.
 
-🧮 Statistical Methods
+3.  Install required libraries:
 
-One-Way ANOVA: To test for differences in mean ant counts across bread types and toppings. Assumptions of independence, normality, and homogeneity of variance were validated.
+    ``` r
+    install.packages(c("haven", "dplyr", "ggplot2", "rstatix"))
+    ```
 
-Two-Sample t-test: To compare sandwiches with and without butter, and for pairwise comparisons of toppings.
+4.  Open the notebooks inside the `analysis/` folder.
 
-Bonferroni Correction: Applied to control the family-wise error rate in multiple pairwise comparisons.
+5.  Click **Knit** to execute the statistical tests and generate the HTML/PDF reports.
 
-Significance Level: α = 0.05
+## 👨‍💻 Author
 
-📈 Key Findings
-🍞 Bread Type: No Significant Effect
-
-ANOVA p-value = 0.983 → no significant difference among bread types.
-
-Conclusion: Choice of bread does not affect ant attraction.
-
-🥒 Toppings: A Clear Winner
-
-Significant effect of toppings (p-value = 7.35e-05).
-
-Ham & Pickles attracted significantly more ants than peanut butter or yeast spread.
-
-Peanut butter and yeast spread did not differ significantly.
-
-Conclusion: Avoid ham & pickles if you want fewer ants!
-
-🧈 Butter: To Add or Not?
-
-Sandwiches with butter attracted ~10 more ants on average (p-value = 0.01232).
-
-Conclusion: Omitting butter reduces ant attraction.
-
-💻 Technologies Used
-
-Language: R (v2023-03-15 ucrt)
-
-Packages:
-
-haven – data importing
-
-dplyr – data manipulation
-
-ggplot2 – data visualization
-
-Lock5Data – dataset
-
-🚀 How to Run the Project
-
-Clone the repository:
-
-git clone https://github.com/your-username/ants-on-a-picnic-blanket.git
-
-
-Open the project in RStudio.
-
-Install required packages:
-
-install.packages(c("haven", "dplyr", "ggplot2", "Lock5Data"))
-
-
-Run the analysis script located in the /scripts folder to generate results and visualizations.
-
-📝 Author
-Rahul Ramesh Vishwkarma
-
-
-# Summary
-
-- Conducted ANOVA and hypothesis testing on 48 sandwich samples to study how bread type, topping, and butter influence ant attraction.
-
-- Found no significant difference across bread types (p = 0.982), but strong effects of toppings (p = 7.35e-05) and butter (p = 0.015).
-
-- Pairwise tests showed sandwiches with ham pickles attracted nearly 15 more ants than those with peanut butter, and 60% more than yeast spread.
-
-- Identified that the presence of butter increased ant attraction by an average of 10 ants compared to sandwiches without butter.
+**Rahul Ramesh Vishwkarma**\
+*TU Dortmund University*\
+*Matriculation Number: 236862*\
+*Group: 17*

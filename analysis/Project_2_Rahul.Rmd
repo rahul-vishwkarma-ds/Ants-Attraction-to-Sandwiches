@@ -10,10 +10,8 @@ output:
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-rm(list = ls())
-setwd("C:/Users/rahul/OneDrive/Desktop/Notes/SS-24/ICS/Project_2")
-
 ```
+
 #Loadind and setups
 
 ```{r, echo = TRUE}
@@ -22,7 +20,7 @@ library(haven)
 library(ggplot2)
 library(dplyr)
 
-dataset <- read_sav("Sandwich.sav")
+dataset <- read_sav("../data/raw/Sandwich.sav")
 
 # Renaming the covariates
 names(dataset) <- c("Ants", "Bread", "Topping", "Butter")
@@ -83,14 +81,12 @@ gg.Bread; gg.Topping; gg.Butter
 
 ```
 
-
-
 # Test Assumptions
-1 Equal variance among the groups.
-2 The data is normally distributed
-3 The data is independent.
+
+1 Equal variance among the groups. 2 The data is normally distributed 3 The data is independent.
 
 #Statistical Summary for each factor
+
 ```{r, echo = TRUE}
 
 #Bread : 4 levels
@@ -198,9 +194,7 @@ qq_plot_Butter <- ggplot(dataset, aes(sample = Ants, color = Butter)) +
 qq_plot_Bread; qq_plot_Topping; qq_plot_Butter
 ```
 
-
-#ANOVA compares the mean in different group are equal or not
-# ie. We will test for each factor with different levels 
+#ANOVA compares the mean in different group are equal or not \# ie. We will test for each factor with different levels
 
 ```{r, echo = TRUE}
 
@@ -235,9 +229,9 @@ summary_Topping_anova[[1]]$`Pr(>F)`[1]
 
 ```
 
-## T-test for each factor with different levels 
-# ie. pair-wise t test among different levels
+## T-test for each factor with different levels
 
+# ie. pair-wise t test among different levels
 
 ```{r, echo = TRUE}
 
@@ -290,4 +284,3 @@ t.Butter.H01$p.value
 
 
 ```
-
