@@ -20,7 +20,7 @@ library(haven)
 library(ggplot2)
 library(dplyr)
 
-dataset <- read_sav("../data/raw/Sandwich.sav")
+dataset <- read_sav("../data/raw_data/Sandwich.sav")
 
 # Renaming the covariates
 names(dataset) <- c("Ants", "Bread", "Topping", "Butter")
