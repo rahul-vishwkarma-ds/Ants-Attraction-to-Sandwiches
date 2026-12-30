@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-30T11:52:59",
+  "data": {
+    "data/raw/Sandwich.sav": "f5aa2c3fcb2ae85b3da518c66dd2a218",
+    "data/raw/article_counts.csv": "f954cda094b3d477b56c35073ac2deb3"
+  },
+  "git": "cc2d1f5",
+  "versions": {
+    "R": "4.3.3",
+    "foreign": "0.8.92",
+    "ggplot2": "4.0.5",
+    "jsonlite": "2.1.0",
+    "yaml": "2.3.12"
+  }
+}
