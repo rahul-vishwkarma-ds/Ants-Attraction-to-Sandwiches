@@ -15,7 +15,8 @@ test_that("the file has 24 sandwiches, each twice", {
 })
 
 test_that("the breads have the names of the SPSS file, not those of the first report", {
-  expect_equal(c(tapply(data$Ants, data$Bread, mean)), c(White = 44.5, Multigrain = 43, Wholegrain = 44.25, Rye = 42.25))
+  expect_equal(c(tapply(data$Ants, data$Bread, mean)),
+               c(White = 44.5, Multigrain = 43, Wholegrain = 44.25, Rye = 42.25))
   first <- data[1, ]
   expect_identical(c(as.character(first$Bread), as.character(first$Topping), as.character(first$Butter)),
                    c("Wholegrain", "Ham and pickles", "Without"))
@@ -97,8 +98,8 @@ test_that("the file of the article needs its columns, and yes or no", {
 test_that("the summary has the numbers of every level and the four counts", {
   summary <- data_summary(data, article)
   expect_equal(summary$sandwiches, 48)
-  expect_equal(unlist(summary$by_topping$`Ham and pickles`), c(n = 16, mean = 55.5, median = 58.5, sd = 12.055428, min = 34, max = 76),
-               tolerance = 1e-5)
+  ham <- unlist(summary$by_topping$`Ham and pickles`)
+  expect_equal(ham, c(n = 16, mean = 55.5, median = 58.5, sd = 12.055428, min = 34, max = 76), tolerance = 1e-5)
   expect_named(summary$by_bread, levels(data$Bread))
   expect_equal(summary$by_butter$With$n, 24)
   expect_equal(summary$different$Article, c(67.5, 43, 2, 97))

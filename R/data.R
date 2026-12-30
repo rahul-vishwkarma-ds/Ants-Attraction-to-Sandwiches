@@ -12,13 +12,14 @@
 COLUMNS <- c(Brot = "Bread", Belag = "Topping", Butter = "Butter")
 NAMES <- list(
   Bread = c("Wei\u00df" = "White", Mehrkorn = "Multigrain", Vollkorn = "Wholegrain", Roggen = "Rye"),
-  Topping = c("Schinken-Essiggurken" = "Ham and pickles", Erdnussbutter = "Peanut butter", "Hefe-Brotaufstrich" = "Yeast spread"),
+  Topping = c("Schinken-Essiggurken" = "Ham and pickles", Erdnussbutter = "Peanut butter",
+              "Hefe-Brotaufstrich" = "Yeast spread"),
   Butter = c(ja = "With", nein = "Without")
 )
 FACTORS <- names(NAMES)
 ARTICLE_COLUMNS <- c("Trial", FACTORS, "Course", "Article", "Failed")
 
-#' The table Trial, Bread, Topping, Butter, Ants. Trial is the number of the row: the rows are in the order of the trials.
+#' The table Trial, Bread, Topping, Butter, Ants. Trial is the row number: the rows are in the order of the trials.
 load_data <- function(path = read_settings("paths")$data) check_table(read_spss(path))
 
 #' The columns as numbers; the names of the numbers are in the attribute "value.labels".
@@ -56,7 +57,8 @@ translate <- function(codes, column) {
   labels <- attr(codes, "value.labels")
   unknown <- setdiff(names(labels), names(english))
   if (length(unknown) > 0) {
-    stop(column, ": unknown names in the file: ", toString(unknown), "; known: ", toString(names(english)), call. = FALSE)
+    stop(column, ": unknown names in the file: ", toString(unknown), "; known: ", toString(names(english)),
+         call. = FALSE)
   }
   unnamed <- setdiff(codes, labels)
   if (length(unnamed) > 0) stop(column, ": the file has no name for ", toString(unnamed), call. = FALSE)
@@ -70,7 +72,9 @@ load_article <- function(path = read_settings("paths")$article) {
   if (length(missing) > 0) stop(path, ": columns are missing: ", toString(missing), call. = FALSE)
   if (!all(article$Failed %in% c("yes", "no"))) stop(path, ": Failed must be yes or no", call. = FALSE)
   for (column in c("Course", "Article")) {
-    if (!is.numeric(article[[column]]) || anyNA(article[[column]])) stop(path, ": ", column, " must be a number", call. = FALSE)
+    if (!is.numeric(article[[column]]) || anyNA(article[[column]])) {
+      stop(path, ": ", column, " must be a number", call. = FALSE)
+    }
   }
   article[ARTICLE_COLUMNS]
 }
@@ -92,7 +96,8 @@ choose_data <- function(data, article, settings) {
 data_summary <- function(data, article) {
   levels_of <- function(name) {
     lapply(split(data$Ants, data[[name]]), function(ants) {
-      list(n = length(ants), mean = mean(ants), median = stats::median(ants), sd = stats::sd(ants), min = min(ants), max = max(ants))
+      list(n = length(ants), mean = mean(ants), median = stats::median(ants), sd = stats::sd(ants),
+           min = min(ants), max = max(ants))
     })
   }
   list(sandwiches = nrow(data), by_bread = levels_of("Bread"), by_topping = levels_of("Topping"),
