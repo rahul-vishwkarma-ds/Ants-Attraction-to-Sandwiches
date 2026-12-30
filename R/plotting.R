@@ -11,12 +11,6 @@ INK <- "#191919"
 GRAY <- "#666666"
 GRID <- "#e4e4e4"
 
-#' Fixed number of decimals, with a real minus sign. signif() removes the noise of the last digits: 10.75 is always
-#' written 10.8.
-number <- function(x, digits = 2) {
-  gsub("-", "\u2212", formatC(round(signif(x, 12), digits), format = "f", digits = digits), fixed = TRUE)
-}
-
 #' One row per pair, in the order topping, butter, bread. clear: zero is not in the interval.
 difference_rows <- function(metrics) {
   rows <- metrics$differences
@@ -44,7 +38,7 @@ theme_report <- function() {
 #' Differences with their intervals, one row each; blue if zero is not in the interval.
 plot_differences <- function(rows) {
   rows$label <- factor(rows$label, levels = rev(rows$label))
-  rows$text <- paste0(number(rows$estimate, 1), " (", number(rows$low, 1), " to ", number(rows$high, 1), ")")
+  rows$text <- interval(rows)
   limits <- range(rows$low, rows$high, 0) + c(-1, 1)
   ggplot2::ggplot(rows, ggplot2::aes(x = .data$estimate, y = .data$label, color = .data$clear)) +
     ggplot2::geom_vline(xintercept = 0, color = GRAY, linewidth = 0.5, linetype = "dashed") +

@@ -3,12 +3,6 @@
 data <- load_data()
 metrics <- analyze(data, read_settings("analysis"))
 
-test_that("numbers are rounded without the noise of the last digits", {
-  expect_identical(number(10.75 - 1e-14, 1), "10.8")
-  expect_identical(number(c(2, -4.26), 1), c("2.0", "\u22124.3"))
-  expect_identical(number(0.4, 0), "0")
-})
-
 test_that("the rows of the main figure are all pairs: toppings, butter, breads", {
   rows <- difference_rows(metrics)
   expect_identical(levels(rows$factor), c("Topping", "Butter", "Bread"))
