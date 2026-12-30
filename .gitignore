@@ -1,0 +1,21 @@
+# R
+.Rhistory
+.Rapp.history
+.RData
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+Rplots.pdf
+
+# LaTeX
+*.aux
+*.log
+*.synctex.gz
+
+# IDE and system files
+.idea/
+.vscode/
+.DS_Store
+
+# Repeated runs: run_hypothesis.R --out repeat
+/repeat/
