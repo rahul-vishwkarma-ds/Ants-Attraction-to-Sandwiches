@@ -1,0 +1,119 @@
+{
+  "sandwiches": 48,
+  "by_bread": {
+    "White": {
+      "n": 12,
+      "mean": 44.5,
+      "median": 48,
+      "sd": 14.6069721832978,
+      "min": 21,
+      "max": 66
+    },
+    "Multigrain": {
+      "n": 12,
+      "mean": 43,
+      "median": 40,
+      "sd": 18.2308429965165,
+      "min": 19,
+      "max": 76
+    },
+    "Wholegrain": {
+      "n": 12,
+      "mean": 44.25,
+      "median": 42,
+      "sd": 13.3969128058397,
+      "min": 21,
+      "max": 65
+    },
+    "Rye": {
+      "n": 12,
+      "mean": 42.25,
+      "median": 44.5,
+      "sd": 15.8637666053523,
+      "min": 18,
+      "max": 67
+    }
+  },
+  "by_topping": {
+    "Ham and pickles": {
+      "n": 16,
+      "mean": 55.5,
+      "median": 58.5,
+      "sd": 12.0554275466834,
+      "min": 34,
+      "max": 76
+    },
+    "Peanut butter": {
+      "n": 16,
+      "mean": 40.375,
+      "median": 44.5,
+      "sd": 14.1839110732313,
+      "min": 19,
+      "max": 60
+    },
+    "Yeast spread": {
+      "n": 16,
+      "mean": 34.625,
+      "median": 34.5,
+      "sd": 11.1587036284089,
+      "min": 18,
+      "max": 57
+    }
+  },
+  "by_butter": {
+    "With": {
+      "n": 24,
+      "mean": 48.875,
+      "median": 49,
+      "sd": 14.5132997476528,
+      "min": 22,
+      "max": 76
+    },
+    "Without": {
+      "n": 24,
+      "mean": 38.125,
+      "median": 37,
+      "sd": 14.0722128292974,
+      "min": 18,
+      "max": 65
+    }
+  },
+  "different": [
+    {
+      "Trial": 3,
+      "Bread": "Rye",
+      "Topping": "Ham and pickles",
+      "Butter": "With",
+      "Course": 67,
+      "Article": 67.5,
+      "Failed": "no"
+    },
+    {
+      "Trial": 26,
+      "Bread": "Rye",
+      "Topping": "Peanut butter",
+      "Butter": "Without",
+      "Course": 48,
+      "Article": 43,
+      "Failed": "no"
+    },
+    {
+      "Trial": 42,
+      "Bread": "White",
+      "Topping": "Yeast spread",
+      "Butter": "With",
+      "Course": 48,
+      "Article": 2,
+      "Failed": "yes"
+    },
+    {
+      "Trial": 43,
+      "Bread": "Wholegrain",
+      "Topping": "Ham and pickles",
+      "Butter": "With",
+      "Course": 41,
+      "Article": 97,
+      "Failed": "yes"
+    }
+  ]
+}

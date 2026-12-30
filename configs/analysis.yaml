@@ -1,0 +1,7 @@
+# The analysis. Read by read_settings("analysis"). The defaults are the main result.
+
+model: together            # together: one model with bread, topping and butter; separate: one test each, as in the first report
+data: course               # course: the file of the course; article: the counts published in 1994
+leave_out_failed: false    # true: without the two measurements that the student calls failed
+alpha: 0.05                # limit of the p-values, two-sided
+level: 0.95                # of the confidence intervals

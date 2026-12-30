@@ -1,0 +1,20 @@
+Package: sandwichants
+Title: Which Sandwiches Attract More Ants?
+Version: 0.1.0
+Author: Rahul Vishwkarma
+Description: The effect of bread, topping and butter on the number of ants that 48 pieces of sandwich attracted: one
+    linear model with all three, or a separate test for each; differences with intervals, corrected for several tests
+    with the methods of Bonferroni and Holm. Settings in YAML files, one plan with one folder per run, and records
+    from which every reported number comes.
+Depends: R (>= 4.3)
+Imports:
+    foreign,
+    ggplot2,
+    jsonlite,
+    yaml
+Suggests:
+    knitr,
+    pkgload,
+    testthat,
+    withr
+Encoding: UTF-8

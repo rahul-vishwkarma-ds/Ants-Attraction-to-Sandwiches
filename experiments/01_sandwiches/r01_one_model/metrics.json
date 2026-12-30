@@ -1,0 +1,223 @@
+{
+  "sandwiches": 48,
+  "tests": [
+    {
+      "factor": "Bread",
+      "df": 3,
+      "df_residual": 41,
+      "f": 0.0981687580366293,
+      "p": 0.960592791459509,
+      "spread": 11.7268193762387,
+      "p_bonferroni": 1,
+      "significant": false
+    },
+    {
+      "factor": "Topping",
+      "df": 2,
+      "df_residual": 41,
+      "f": 13.5272912694542,
+      "p": 3.07958992458332e-05,
+      "spread": 11.7268193762387,
+      "p_bonferroni": 9.23876977374995e-05,
+      "significant": true
+    },
+    {
+      "factor": "Butter",
+      "df": 1,
+      "df_residual": 41,
+      "f": 10.0841129783178,
+      "p": 0.00283815026080169,
+      "spread": 11.7268193762387,
+      "p_bonferroni": 0.00851445078240507,
+      "significant": true
+    }
+  ],
+  "means": [
+    {
+      "factor": "Bread",
+      "level": "White",
+      "n": 12,
+      "mean": 44.5
+    },
+    {
+      "factor": "Bread",
+      "level": "Multigrain",
+      "n": 12,
+      "mean": 43
+    },
+    {
+      "factor": "Bread",
+      "level": "Wholegrain",
+      "n": 12,
+      "mean": 44.25
+    },
+    {
+      "factor": "Bread",
+      "level": "Rye",
+      "n": 12,
+      "mean": 42.25
+    },
+    {
+      "factor": "Topping",
+      "level": "Ham and pickles",
+      "n": 16,
+      "mean": 55.5
+    },
+    {
+      "factor": "Topping",
+      "level": "Peanut butter",
+      "n": 16,
+      "mean": 40.375
+    },
+    {
+      "factor": "Topping",
+      "level": "Yeast spread",
+      "n": 16,
+      "mean": 34.625
+    },
+    {
+      "factor": "Butter",
+      "level": "With",
+      "n": 24,
+      "mean": 48.875
+    },
+    {
+      "factor": "Butter",
+      "level": "Without",
+      "n": 24,
+      "mean": 38.125
+    }
+  ],
+  "differences": [
+    {
+      "factor": "Bread",
+      "first": "White",
+      "second": "Multigrain",
+      "estimate": 1.5,
+      "low": -11.7725159947706,
+      "high": 14.7725159947706,
+      "p": 0.755626786079478,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Bread",
+      "first": "White",
+      "second": "Wholegrain",
+      "estimate": 0.249999999999994,
+      "low": -13.0225159947706,
+      "high": 13.5225159947706,
+      "p": 0.958607140256446,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Bread",
+      "first": "White",
+      "second": "Rye",
+      "estimate": 2.25,
+      "low": -11.0225159947706,
+      "high": 15.5225159947706,
+      "p": 0.640860742727623,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Bread",
+      "first": "Multigrain",
+      "second": "Wholegrain",
+      "estimate": -1.25,
+      "low": -14.5225159947706,
+      "high": 12.0225159947706,
+      "p": 0.795323163996031,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Bread",
+      "first": "Multigrain",
+      "second": "Rye",
+      "estimate": 0.749999999999999,
+      "low": -12.5225159947706,
+      "high": 14.0225159947706,
+      "p": 0.876282122170073,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Bread",
+      "first": "Wholegrain",
+      "second": "Rye",
+      "estimate": 2,
+      "low": -11.2725159947706,
+      "high": 15.2725159947706,
+      "p": 0.678303444128486,
+      "p_bonferroni": 1,
+      "p_holm": 1,
+      "significant": false
+    },
+    {
+      "factor": "Topping",
+      "first": "Ham and pickles",
+      "second": "Peanut butter",
+      "estimate": 15.125,
+      "low": 4.77563045290981,
+      "high": 25.4743695470902,
+      "p": 0.000738860405735357,
+      "p_bonferroni": 0.00221658121720607,
+      "p_holm": 0.00147772081147071,
+      "significant": true
+    },
+    {
+      "factor": "Topping",
+      "first": "Ham and pickles",
+      "second": "Yeast spread",
+      "estimate": 20.875,
+      "low": 10.5256304529098,
+      "high": 31.2243695470902,
+      "p": 1.00240772642287e-05,
+      "p_bonferroni": 3.0072231792686e-05,
+      "p_holm": 3.0072231792686e-05,
+      "significant": true
+    },
+    {
+      "factor": "Topping",
+      "first": "Peanut butter",
+      "second": "Yeast spread",
+      "estimate": 5.75000000000001,
+      "low": -4.59936954709018,
+      "high": 16.0993695470902,
+      "p": 0.172978880530046,
+      "p_bonferroni": 0.518936641590137,
+      "p_holm": 0.172978880530046,
+      "significant": false
+    },
+    {
+      "factor": "Butter",
+      "first": "With",
+      "second": "Without",
+      "estimate": 10.75,
+      "low": 3.91336677891073,
+      "high": 17.5866332210893,
+      "p": 0.00283815026080171,
+      "p_bonferroni": 0.00283815026080171,
+      "p_holm": 0.00283815026080171,
+      "significant": true
+    }
+  ],
+  "checks": {
+    "normality": 0.232326135571737,
+    "equal_spread": {
+      "Bread": 0.774333543801556,
+      "Topping": 0.640020804935621,
+      "Butter": 0.883589388429321
+    },
+    "trend": 0.441383811903264,
+    "interaction": 0.0055968142647173
+  }
+}
