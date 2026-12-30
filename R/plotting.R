@@ -11,7 +11,7 @@ INK <- "#191919"
 GRAY <- "#666666"
 GRID <- "#e4e4e4"
 
-#' One row per pair, in the order topping, butter, bread. clear: zero is not in the interval.
+#' One row per pair with its label, in the order topping, butter, bread. clear: zero is not in the interval.
 difference_rows <- function(metrics) {
   rows <- metrics$differences
   rows$factor <- factor(rows$factor, levels = c("Topping", "Butter", "Bread"))
@@ -19,7 +19,7 @@ difference_rows <- function(metrics) {
   second <- paste0(tolower(substr(rows$second, 1, 1)), substring(rows$second, 2))
   butter <- ifelse(rows$factor == "Butter", " butter", "")
   data.frame(factor = rows$factor, label = paste0(rows$first, butter, " \u2013 ", second, butter),
-             estimate = rows$estimate, low = rows$low, high = rows$high, clear = rows$low > 0 | rows$high < 0)
+             rows[c("estimate", "low", "high", "p", "p_bonferroni", "p_holm")], clear = rows$low > 0 | rows$high < 0)
 }
 
 count_means <- function(data) stats::aggregate(Ants ~ Topping + Butter, data, mean)

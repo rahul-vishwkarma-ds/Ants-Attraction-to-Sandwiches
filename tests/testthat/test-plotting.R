@@ -11,6 +11,7 @@ test_that("the rows of the main figure are all pairs: toppings, butter, breads",
                                       "Peanut butter – yeast spread", "With butter – without butter"))
   expect_identical(rows$label[10], "Wholegrain – rye")
   expect_equal(rows$estimate[1:4], c(15.125, 20.875, 5.75, 10.75))
+  expect_equal(rows$p_holm[1:3], stats::p.adjust(rows$p[1:3], "holm"))
 })
 
 test_that("only intervals without zero are marked", {

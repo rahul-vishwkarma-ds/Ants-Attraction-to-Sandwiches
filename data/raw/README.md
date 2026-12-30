@@ -13,7 +13,7 @@ The SPSS file of the course, unchanged. 48 pieces of sandwich, one row each, in 
 
 Every combination of bread, topping and butter was tested twice: 4 × 3 × 2 × 2 = 48.
 
-**Origin.** The student Dominic Kelly did the experiment in a park near his house and described it in M. Mackisack (1994), *Favourite
+**Origin.** The student Dominic Kelly did the experiment in a park near home and described it in M. Mackisack (1994), *Favourite
 Experiments: An Addendum to What Is the Use of Experiments Conducted by Statistics Students?*, Journal of Statistics Education 2(1),
 [supplement](http://jse.amstat.org/v2n1/mackisack.supp.html). The data are also in the R package `Lock5Data`. In short: a small piece of
 sandwich lay 10 cm from the entrance of a nest; after five minutes a glass was put over it, and the ants under the glass were counted.
