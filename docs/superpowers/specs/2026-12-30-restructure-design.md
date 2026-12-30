@@ -1,6 +1,6 @@
 # Restructure of Ants' Attraction to Sandwiches: design
 
-Date: 2026-12-30. Branch: `restructure`, from `master`. Status: waiting for the owner's approval.
+Date: 2026-12-30. Branch: `restructure`, from `master`. Status: approved by the owner on 2026-12-30.
 
 Items marked **(my call)** were decided by Claude while writing, not by the owner.
 
@@ -45,7 +45,8 @@ the course file:
 | rye, peanut butter, no butter | 48 | 43 | nothing |
 | rye, ham and pickles, butter | 67 | 67.5 | the glass cut one ant in half |
 
-The other 44 are equal. So somebody replaced the two failed measurements before the course. Who and how is not known.
+The other 44 are equal, and the rows of the course file are in the order of the trials: all 48 sandwiches agree with the order in the article
+(found after the approval). So somebody replaced the two failed measurements before the course. Who and how is not known.
 
 **Proposal:** the course file stays the main data, because the report and the assignment use it. The data of the article are a check, with the
 two failed measurements left out. The answer is the same with every version (next section). Only these four counts go into the repository, with
@@ -64,8 +65,10 @@ the source, because the article does not allow a copy of its text **(my call)**.
 5. **Whether the factors work together (interaction) is not looked at.** See below.
 6. **The summary gives α = 0.5** instead of 0.05, and "60 % more ants" refers to Table 1 instead of Table 3.
 7. **The QQ plots are read as proof** of a normal distribution. They only show no strong contradiction.
-8. **The experiment is described incompletely**: there were two ant hills and a random order of the trials. Both are missing in the
-   course file.
+8. **The experiment is described incompletely**: there were two ant hills, and the file does not say which piece lay at which one. The rows
+   are in the random order of the trials, which nobody mentions. With it, the assumption of independent trials can be checked: there is no
+   trend (p = 0.44), but neighbouring trials are slightly related (correlation −0.36). A test that only uses the random order gives the
+   same three answers (0.95, below 0.001, 0.005). Both go into the notebook (corrected after the approval).
 
 ## Feasibility: checked
 
