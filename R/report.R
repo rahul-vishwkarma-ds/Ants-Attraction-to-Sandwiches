@@ -107,10 +107,11 @@ main_findings <- function(counts, metrics) {
       paste0("If butter is tested by itself, the effect of the topping counts as noise. The model takes it out: the ",
              "noise falls from ", one(butter$report$spread), " to ", one(butter$main$spread), " ants and the p-value ",
              "of butter from ", p_value(butter$report$p), " to ", p_value(butter$main$p), ". The averages stay the same.")),
-    c("Weak point: the effects do not seem to simply add up.",
-      paste0("The combination of all three factors is significant (p = ", p_value(main$checks$interaction), "), so the ",
-             "effect of butter may depend on the bread and the topping. With two pieces per sandwich, this cannot be ",
-             "described reliably. The results are averages over all combinations."))
+    c("Weak point: the effects may not simply add up.",
+      paste0("The smallest of four tests for this has p = ", p_value(main$checks$interaction), ", or ",
+             p_value(min(1, 4 * main$checks$interaction)), " after Bonferroni. So the effect of butter may depend on the ",
+             "bread and the topping. With two pieces per sandwich, this cannot be described reliably. The results are ",
+             "averages over all combinations."))
   )
 }
 
@@ -171,7 +172,7 @@ changes <- function(metrics) {
 
 limits <- function() {
   paste("One small experiment at two nests of one kind of ant, with two pieces per sandwich. The file does not say which piece lay at which",
-        "hill. Neighbouring trials are slightly related, which the model ignores; a test that only uses the random order gives the same answers",
+        "hill. Neighbouring trials are somewhat related, which the model ignores; a test that only uses the random order gives the same answers",
         "(notebook).")
 }
 

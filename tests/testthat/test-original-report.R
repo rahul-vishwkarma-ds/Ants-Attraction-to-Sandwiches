@@ -1,4 +1,4 @@
-# The numbers of the report that was handed in (archive/output/Report_Project_2_..._corrected.pdf), and those of the design.
+# The numbers of the first report (archive/output/Report_Project_2_..._corrected.pdf), and those of the main result.
 
 data <- load_data()
 article <- load_article()

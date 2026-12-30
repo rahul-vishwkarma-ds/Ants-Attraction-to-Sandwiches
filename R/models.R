@@ -2,7 +2,7 @@
 # ========
 # Do bread, topping and butter change the number of ants?
 #
-#     result <- analyze(load_data(), read_settings("analysis"))
+#     result <- analyze_files(read_settings("analysis"))
 #     result$tests                  # one test each for bread, topping and butter
 #     result$differences            # every pair of levels, with intervals and corrected p-values
 #
@@ -17,7 +17,11 @@
 # Holm (1979), Scandinavian Journal of Statistics 6, 65-70. The intervals are those of Bonferroni: an interval of 95 %
 # means that all intervals of one factor hold their true values together in at least 95 % of repeated experiments.
 
-#' The whole analysis of one table with one set of settings.
+#' The whole analysis of the version of the data that the settings ask for (course or article, all or without the failed
+#' measurements).
+analyze_files <- function(settings) analyze(choose_data(load_data(), load_article(), settings), settings)
+
+#' The same for a table that is already chosen: `data` and `leave_out_failed` of the settings are not looked at.
 analyze <- function(data, settings) {
   together <- settings$model == "together"
   models <- lapply(stats::setNames(FACTORS, FACTORS), function(name) fit(data, if (together) FACTORS else name))

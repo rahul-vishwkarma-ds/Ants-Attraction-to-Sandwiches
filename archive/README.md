@@ -5,7 +5,7 @@ use the project; the regression tests compare the package with the numbers of th
 
 | File | What it is |
 |---|---|
-| `output/Report_Project_2_Comparison_of_K_distributions_corrected.pdf` | The report that was handed in |
+| `output/Report_Project_2_Comparison_of_K_distributions_corrected.pdf` | The first report; the file is a corrected version of October 2024 |
 | `output/Project_2_Report_Comparison_of_K_distributions_corrected.zip` | The same report, packed |
 | `manuscript/` | Its LaTeX source |
 | `Rmd/exploratory_analysis.Rmd` | The notebook of the report |
@@ -28,4 +28,6 @@ The scripts look for the data in `data/raw_data/`; the file is now in `data/raw/
 5. **Whether bread, topping and butter work together (interaction) is not looked at.**
 6. **The summary gives α = 0.5** instead of 0.05, and "60 % more ants" refers to Table 1 instead of Table 3.
 7. **The QQ plots are read as proof** of a normal distribution. They only show no strong contradiction.
-8. **The experiment is described incompletely.** There were two ant hills, and the rows of the file are in the random order of the trials.
+8. **The experiment and the data are described incompletely.** There were two ant hills, and the rows of the file are in the random order
+   of the trials. The report says that the file is the data set `SandwichAnts2` of the R package `Lock5Data`. The sandwiches are the same,
+   but six of the 48 counts differ.

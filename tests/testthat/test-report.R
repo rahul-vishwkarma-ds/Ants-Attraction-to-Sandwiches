@@ -64,3 +64,24 @@ test_that("a test without a result is not sold as a proof", {
     expect_no_match(text, "bread (does not|doesn't) matter|bread has no effect", ignore.case = TRUE)
   }
 })
+
+test_that("the example of the README respects changed settings", {
+  code <- sub("\n```.*", "", sub(".*```r\n", "", readme))
+  code <- gsub("pkgload::load_all()", "", code, fixed = TRUE)
+  run <- function(code) {
+    place <- new.env(parent = environment(analyze))
+    eval(parse(text = code), place)
+    place$result
+  }
+  main <- read_run(file.path(experiment, "r01_one_model"))$metrics
+  expect_equal(run(code)$tests$p, main$tests$p)
+  changed <- sub('read_settings("analysis")', 'read_settings("analysis", list(leave_out_failed = TRUE))', code, fixed = TRUE)
+  expect_equal(run(changed)$sandwiches, 46)
+})
+
+test_that("the weak point is shown with the correction for four tests", {
+  interaction <- read_run(file.path(experiment, "r01_one_model"))$metrics$checks$interaction
+  for (text in c(readme, read_text(report_file("md")))) {
+    expect_match(gsub("\\s+", " ", text), paste0("four tests .{0,40}p = ", p_value(interaction), ", or ", p_value(4 * interaction)))
+  }
+})

@@ -19,16 +19,16 @@ ham and pickles attract the most ants, and butter attracts more ants than no but
 | With butter – without butter | **10.8 (3.9 to 17.6)** | 0.003 |
 | White – rye | 2.2 (−11.0 to 15.5) | 1.00 |
 
-Difference: how many more ants came to the first sandwich than to the second, on average, with a 95 % interval. White and rye bread differ the
-most of all breads. The p-values and intervals are corrected for comparing several pairs (Bonferroni).
+Difference: how many more ants came to the first sandwich than to the second, on average, with a 95 % interval. White and rye: the largest
+difference between two breads, and still not shown. The p-values and intervals are corrected for comparing several pairs (Bonferroni).
 
 - **Ham and pickles attract the most ants:** 55.5 on average, against 40.4 with peanut butter and 34.6 with yeast spread.
 - **Butter brings more ants:** 48.9 with butter, 38.1 without.
 - **For bread, no difference is shown.** The averages lie between 42.2 and 44.5 ants. This is no proof that all breads are the same for ants:
   the data also allow differences of up to 16 ants.
-- **Weak point: the effects do not seem to simply add up** (p = 0.006). Butter may work differently from sandwich to sandwich
-  ([details](notebooks/02_results.md#do-bread-topping-and-butter-work-together)). With two pieces per sandwich, this cannot be described
-  reliably. So all results are averages over all combinations.
+- **Weak point: the effects may not simply add up.** The smallest of four tests for this has p = 0.006, or 0.022 after Bonferroni. So butter
+  may work differently from sandwich to sandwich ([details](notebooks/02_results.md#do-bread-topping-and-butter-work-together)). With two
+  pieces per sandwich, this cannot be described reliably. All results are averages over all combinations.
 
 ![All 48 counts by topping and butter](report/figures/counts.png)
 
@@ -43,8 +43,8 @@ most of all breads. The p-values and intervals are corrected for comparing sever
 
 **Two measurements in the course file are not the original ones.** The experiment was published in 1994. In that article, two of the 48
 measurements failed: 97 ants, because a piece of the previous sandwich was still there, and 2 ants, because the piece was too far away from
-the nest. The course file has 41 and 48 instead, and nobody knows who replaced them. Two more counts differ a little. The course file stays
-the main data, because the assignment uses it; the published counts are a check ([all four counts](data/raw/README.md)).
+the nest. The course file has 41 and 48 instead, and it is not known who replaced them. Two more counts differ a little. The course file
+stays the main data, because the assignment uses it; the published counts are a check ([all four counts](data/raw/README.md)).
 
 ### Why the p-values are corrected
 
@@ -76,7 +76,8 @@ The [first report](archive/output/Report_Project_2_Comparison_of_K_distributions
 6. **The summary gave 0.5 as the limit** instead of 0.05, and one sentence referred to the wrong table.
 7. **QQ plots were read as a proof** of a normal distribution. They only show no strong contradiction. A test that only uses the random order of
    the trials gives the same answers ([checks](notebooks/02_results.md#checks-of-the-model)).
-8. **The experiment was described incompletely**: two ant hills were used, and the rows of the file are in the order of the trials.
+8. **The experiment and the data were described incompletely.** Two ant hills were used, and the rows of the file are in the order of the
+   trials. The report says that the file is the data set `SandwichAnts2` of the R package `Lock5Data`, but six counts differ.
 
 ## Method
 
@@ -104,7 +105,7 @@ Rscript -e 'renv::restore()'
 ```r
 pkgload::load_all()
 
-result <- analyze(load_data(), read_settings("analysis"))
+result <- analyze_files(read_settings("analysis"))
 result$tests         # bread, topping, butter
 result$differences   # all pairs, with intervals and corrected p-values
 ```

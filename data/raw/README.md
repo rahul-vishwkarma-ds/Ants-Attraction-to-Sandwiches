@@ -15,9 +15,10 @@ Every combination of bread, topping and butter was tested twice: 4 × 3 × 2 × 
 
 **Origin.** The student Dominic Kelly did the experiment in a park near home and described it in M. Mackisack (1994), *Favourite
 Experiments: An Addendum to What Is the Use of Experiments Conducted by Statistics Students?*, Journal of Statistics Education 2(1),
-[supplement](http://jse.amstat.org/v2n1/mackisack.supp.html). The data are also in the R package `Lock5Data`. In short: a small piece of
-sandwich lay 10 cm from the entrance of a nest; after five minutes a glass was put over it, and the ants under the glass were counted.
-There were two ant hills of similar size. The file does not say which piece lay at which hill.
+[supplement](http://jse.amstat.org/v2n1/mackisack.supp.html). The R package `Lock5Data` has a version of the data, too (`SandwichAnts2`):
+with the two failed measurements, and with six counts that differ from the course file. In short: a small piece of sandwich lay 10 cm from
+the entrance of a nest; after five minutes a glass was put over it, and the ants under the glass were counted. There were two ant hills of
+similar size. The file does not say which piece lay at which hill.
 
 ## `article_counts.csv`
 

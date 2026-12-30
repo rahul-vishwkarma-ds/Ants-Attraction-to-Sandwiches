@@ -52,7 +52,7 @@ Differences in ants per piece with 95 % intervals. Blue: zero is not in the inte
 
 **One model is more exact than separate tests.** If butter is tested by itself, the effect of the topping counts as noise. The model takes it out: the noise falls from 14.3 to 11.7 ants and the p-value of butter from 0.012 to 0.003. The averages stay the same.
 
-**Weak point: the effects do not seem to simply add up.** The combination of all three factors is significant (p = 0.006), so the effect of butter may depend on the bread and the topping. With two pieces per sandwich, this cannot be described reliably. The results are averages over all combinations.
+**Weak point: the effects may not simply add up.** The smallest of four tests for this has p = 0.006, or 0.022 after Bonferroni. So the effect of butter may depend on the bread and the topping. With two pieces per sandwich, this cannot be described reliably. The results are averages over all combinations.
 
 # Many Tests at Once, Replaced Counts and the First Report
 
@@ -92,7 +92,7 @@ The experiment was published in 1994. 44 of the 48 published counts are the same
 
 ## Limits
 
-One small experiment at two nests of one kind of ant, with two pieces per sandwich. The file does not say which piece lay at which hill. Neighbouring trials are slightly related, which the model ignores; a test that only uses the random order gives the same answers (notebook).
+One small experiment at two nests of one kind of ant, with two pieces per sandwich. The file does not say which piece lay at which hill. Neighbouring trials are somewhat related, which the model ignores; a test that only uses the random order gives the same answers (notebook).
 
 ## Sources
 

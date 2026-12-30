@@ -57,7 +57,7 @@ run_plan <- function(plan, out = plan$folder, dry_run = FALSE) {
 
 #' One analysis with all its records.
 run_analysis <- function(folder, settings) {
-  metrics <- analyze(choose_data(load_data(), load_article(), settings), settings)
+  metrics <- analyze_files(settings)
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   write_settings(settings, file.path(folder, "analysis.yaml"))
   write_json(metrics, file.path(folder, "metrics.json"))

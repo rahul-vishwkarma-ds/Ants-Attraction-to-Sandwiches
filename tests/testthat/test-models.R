@@ -115,3 +115,10 @@ test_that("the chance of a false alarm grows with the number of tests", {
   expect_equal(false_alarm(3, 0.05), list(independent = 0.142625, at_most = 0.15))
   expect_equal(false_alarm(40, 0.05)$at_most, 1)
 })
+
+test_that("an analysis from the files uses the version of the data that the settings ask for", {
+  published <- analyze_files(settings(data = "article", leave_out_failed = TRUE))
+  expect_equal(published$sandwiches, 46)
+  expect_equal(signif(published$tests$p, 2), c(0.82, 5.9e-06, 0.0012))
+  expect_equal(analyze_files(settings())$tests, main$tests)
+})

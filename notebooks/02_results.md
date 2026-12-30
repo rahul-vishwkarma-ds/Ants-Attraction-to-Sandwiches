@@ -213,7 +213,7 @@ model <- lm(Ants ~ Bread + Topping + Butter, data)
 p = 0.77 (bread), 0.64 (topping) and
 0.88 (butter). This is not a proof. With so few pieces, the tests only find large problems.
 
-**Order of the trials.** The number of ants does not rise or fall during the experiment (p = 0.44). But neighbouring
+**Order of the trials.** No trend is shown over the experiment (p = 0.44). But neighbouring
 trials are not quite independent. After a trial with more ants than expected, the next one tends to have fewer:
 
 
@@ -231,9 +231,10 @@ correlation           p
  -0.3596168   0.0122000 
 ```
 
-**A test that only needs the random order.** The sandwiches were given to the trials at random. If the sandwich makes no difference, the
-48 counts could just as well belong to other sandwiches. So the counts are shuffled 5,000 times, and the p-value is the share of the
-shuffled tables in which the groups differ at least as much as in the real one. This needs neither normal nor independent noise:
+**A test that only needs the random order.** The student describes that the sandwiches were given to the trials at random. If the bread makes no
+difference, the counts of all pieces with the same topping and butter could just as well belong to the other breads. So the counts are shuffled
+5,000 times, but only among pieces with the same topping and butter. The p-value is the share of the shuffled tables in which the breads differ
+at least as much as in the real one. For topping and butter, it works in the same way. This needs neither normal nor independent noise:
 
 
 ``` r
@@ -243,14 +244,18 @@ f_value <- function(ants, without, df) {
   ((left_over(without, ants) - all_three) / df) / (all_three / 41)
 }
 set.seed(1)
-shuffled <- replicate(5000, sample(data$Ants))
-p_shuffled <- function(...) (1 + sum(f_value(shuffled, ...) >= f_value(data$Ants, ...))) / 5001
-round(c(Bread = p_shuffled(~ Topping + Butter, 3), Topping = p_shuffled(~ Bread + Butter, 2), Butter = p_shuffled(~ Bread + Topping, 1)), 4)
+p_shuffled <- function(name, df) {
+  others <- setdiff(FACTORS, name)
+  shuffled <- replicate(5000, ave(data$Ants, data[[others[1]]], data[[others[2]]], FUN = sample))
+  without <- reformulate(others)
+  (1 + sum(f_value(shuffled, without, df) >= f_value(data$Ants, without, df))) / 5001
+}
+round(c(Bread = p_shuffled("Bread", 3), Topping = p_shuffled("Topping", 2), Butter = p_shuffled("Butter", 1)), 4)
 ```
 
 ```
   Bread Topping  Butter 
- 0.9608  0.0004  0.0044 
+ 0.9580  0.0002  0.0056 
 ```
 
 The same three answers as in the main result.
@@ -292,8 +297,28 @@ knitr::kable(data.frame(Term = rownames(all_terms)[1:7], p = p_value(all_terms$`
 |Topping:Butter       |     0.75|
 |Bread:Topping:Butter |    0.006|
 
-The combination of all three is significant (p = 0.006). So the effect of butter seems to depend on the bread and
-the topping together. This is the difference between with and without butter for every combination, in ants:
+The smallest of these four tests is the one of all three together, with p = 0.006, or
+0.022 after Bonferroni. So the effect of butter may depend on the bread and the topping together. One test
+of all four terms at once is less clear, and it depends on the version of the data:
+
+
+``` r
+at_once <- vapply(c("r01_one_model", "r03_article", "r04_article_all"), function(label) {
+  chosen <- choose_data(data, load_article(), read_run(file.path(folder, label))$settings)
+  anova(lm(Ants ~ Bread + Topping + Butter, chosen), lm(Ants ~ Bread * Topping * Butter, chosen))$`Pr(>F)`[2]
+}, 0)
+knitr::kable(data.frame(Run = unlist(labels[names(at_once)]), p = p_value(at_once)), align = "lr", row.names = FALSE)
+```
+
+
+
+|Run                                                    |     p|
+|:------------------------------------------------------|-----:|
+|**One model (main result)**                            | 0.049|
+|One model, article without the two failed measurements | 0.092|
+|One model, article, all counts                         |  0.22|
+
+This is the difference between with and without butter for every combination, in ants:
 
 
 ``` r
@@ -312,7 +337,7 @@ knitr::kable(more, align = "rrr")
 |Wholegrain |             0.0|         −14.0|         24.5|
 |Rye        |            17.0|          −3.5|          9.0|
 
-This is a real weak point of the main result: the effects do not seem to simply add up. But every number in this table comes from only four pieces,
+This is a weak point of the main result: the effects may not simply add up. But every number in this table comes from only four pieces,
 and there is no clear pattern, so the data are not enough to describe what happens instead. The main result has to be read as an **average over
 all combinations**: with butter, more ants came on average, but not on every sandwich.
 
